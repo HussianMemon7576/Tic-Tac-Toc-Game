@@ -1,0 +1,174 @@
+ * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #548687;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        h1 {
+            color: #fff;
+            text-align: center;
+            margin: clamp(12px, 4vw, 24px) 0;
+            font-size: clamp(1.8rem, 7vw, 3rem);
+        }
+
+        /* Turn indicator */
+        .turn-indicator {
+            color: rgba(255,255,255,0.85);
+            font-size: clamp(0.85rem, 3vw, 1.1rem);
+            margin-bottom: clamp(8px, 2vw, 16px);
+            letter-spacing: 0.05em;
+            min-height: 1.4em;
+            text-align: center;
+        }
+
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            width: 100%;
+            padding: clamp(8px, 3vw, 20px);
+        }
+
+        .game {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: clamp(6px, 2vw, 12px);
+            width: min(80vmin, 360px);
+            height: min(80vmin, 360px);
+        }
+
+        .box {
+            border: none;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+            border-radius: clamp(8px, 2vw, 16px);
+            font-size: clamp(1.4rem, 7vw, 2.8rem);
+            font-weight: 700;
+            color: #b0413e;
+            background-color: #fff;
+            cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s;
+        }
+
+        .box:hover:not(:disabled) {
+            background-color: #f0f8f8;
+            transform: scale(1.04);
+            box-shadow: 0 5px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .box:active:not(:disabled) {
+            transform: scale(0.96);
+        }
+
+        .box:disabled {
+            cursor: default;
+        }
+
+        .box.x-mark {
+            color: #b0413e;
+        }
+
+        .box.o-mark {
+            color: #2c6b6e;
+        }
+
+        /* Message overlay */
+        .msg-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(8px, 2vw, 16px);
+            padding: clamp(10px, 3vw, 20px) 0;
+        }
+
+        .msg-container.visible {
+            display: flex;
+        }
+
+        .msg-container p {
+            font-size: clamp(1.2rem, 5vw, 2rem);
+            color: #fff;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: clamp(8px, 2vw, 12px) clamp(20px, 5vw, 32px);
+            font-size: clamp(0.9rem, 3vw, 1.15rem);
+            border: none;
+            border-radius: 50px;
+            background-color: #b0413e;
+            color: #fff;
+            cursor: pointer;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .btn:hover {
+            background-color: #942e2b;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .reset {
+            display: block;
+            margin: clamp(10px, 3vw, 20px) auto clamp(16px, 4vw, 28px);
+        }
+
+        /* ===== RESPONSIVE BREAKPOINTS ===== */
+
+        /* Small phones (< 360px) */
+        @media (max-width: 360px) {
+            .game {
+                width: 88vmin;
+                height: 88vmin;
+            }
+        }
+
+        /* Landscape phones */
+        @media (max-height: 500px) and (orientation: landscape) {
+            h1 {
+                font-size: 1.4rem;
+                margin: 8px 0;
+            }
+            .container {
+                padding: 4px;
+            }
+            .game {
+                width: 56vmin;
+                height: 56vmin;
+            }
+            .reset {
+                margin: 8px auto 12px;
+            }
+        }
+
+        /* Tablets and up */
+        @media (min-width: 600px) {
+            .game {
+                width: min(65vmin, 360px);
+                height: min(65vmin, 360px);
+            }
+        }
+
+        /* Large screens */
+        @media (min-width: 900px) {
+            .game {
+                width: 320px;
+                height: 320px;
+            }
+        }
